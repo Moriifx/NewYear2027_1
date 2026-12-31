@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050510">
+<title>Happy New Year!✨</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    font-family: 'Segoe UI', 'Georgia', serif;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: radial-gradient(ellipse at top, #1a1a3e 0%, #0d0d2b 40%, #050510 100%);
+    color: #fff;
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* ===== ЗВЁЗДЫ ===== */
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .star {
+    position: absolute; background: #fff; border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .15; transform: scale(1); }
+    50%      { opacity: .9;  transform: scale(1.3); }
+  }
+
+  /* ===== ЗАГОЛОВОК ===== */
+  .big-title {
+    position: fixed;
+    top: 4vh;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    width: 100%;
+    text-align: center;
+    font-size: clamp(2.4rem, 9vw, 7.5rem);
+    font-weight: 800;
+    letter-spacing: .04em;
+    line-height: .95;
+    white-space: nowrap;
+    pointer-events: none;
+
+    background: linear-gradient(180deg,
+      #fff 0%, #ffe9a8 35%, #ffd700 55%, #ff8a5b 80%, #ff5e5e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(0 0 30px rgba(255, 215, 0, .5));
+    animation: titlePulse 4s ease-in-out infinite;
+  }
+  .big-title span {
+    display: block;
+    font-size: .40em;
+    letter-spacing: .35em;
+    margin-top: .1em;
+    background: linear-gradient(180deg, #a8e6ff, #4ecdc4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @keyframes titlePulse {
+    0%, 100% { opacity: .92; transform: translateX(-50%) scale(1); }
+    50%      { opacity: 1;   transform: translateX(-50%) scale(1.02); }
+  }
+
+  /* ===== ВИДЕО ===== */
+  .bg-video {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 2;
+    pointer-events: none;
+    mix-blend-mode: lighten;
+    filter: brightness(1.1) contrast(1.1) saturate(1.15);
+  }
+
+  /* ===== СНЕГ ===== */
+  #snow {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* ===== ПОЖЕЛАНИЯ ===== */
+  .overlay {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 40px 50px;
+    pointer-events: none;
+  }
+
+  .wish {
+    max-width: 300px;
+    font-size: clamp(.85rem, 1.3vw, 1.08rem);
+    line-height: 1.75;
+    color: #e8eeff;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .95), 0 0 30px rgba(0,0,0,.8);
+    animation: fadeIn 2s ease both;
+  }
+  .wish.left  { justify-self: start; text-align: left;  animation-delay: .5s; }
+  .wish.right { justify-self: end;   text-align: right; animation-delay: .9s; }
+
+  .wish .highlight {
+    color: #ffd700;
+    font-weight: 600;
+    text-shadow: 0 0 18px rgba(255, 215, 0, .6);
+  }
+  .wish p { margin-bottom: 14px; }
+  .wish p:last-child { margin-bottom: 0; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== ПЛАНШЕТЫ И ТЕЛЕФОНЫ (вертикально) ========== */
+  @media (max-width: 860px) {
+    html, body {
+      height: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Заголовок сверху, но не перекрывает сцену */
+    .big-title {
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none;
+      padding: 24px 16px 0;
+      font-size: clamp(2.2rem, 13vw, 4rem);
+      white-space: normal;
+      animation: none;
+    }
+    .big-title span {
+      font-size: .34em;
+      letter-spacing: .28em;
+    }
+
+    /* Видео — в потоке, по центру, с фиксированной высотой сцены */
+    .bg-video {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: 56vh;
+      min-height: 300px;
+      max-height: 520px;
+      object-fit: cover;
+      z-index: 2;
+      display: block;
+    }
+
+    /* Снег фиксирован на фоне */
+    #snow { position: fixed; }
+
+    /* Пожелания — колонка под видео */
+    .overlay {
+      grid-template-columns: 1fr;
+      height: auto;
+      min-height: auto;
+      padding: 16px 18px calc(40px + env(safe-area-inset-bottom));
+      gap: 16px;
+      align-content: start;
+    }
+
+    .overlay > div:nth-child(2) { display: none; } /* пустой распорщик */
+
+    .wish {
+      max-width: 100%;
+      width: 100%;
+      font-size: 1rem;
+      line-height: 1.65;
+      text-align: center !important;
+      justify-self: stretch !important;
+      padding: 18px 18px;
+      background: rgba(10, 12, 32, .55);
+      border: 1px solid rgba(168, 230, 255, .15);
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      text-shadow: 0 1px 8px rgba(0,0,0,.9);
+      box-shadow: 0 8px 30px rgba(0,0,0,.4);
+    }
+    .wish.left  { order: 1; animation-delay: .2s; }
+    .wish.right { order: 2; animation-delay: .4s; }
+  }
+
+  /* ========== ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ ========== */
+  @media (max-width: 400px) {
+    .big-title { font-size: 2rem; padding-top: 18px; }
+    .bg-video { height: 48vh; min-height: 260px; }
+    .wish { font-size: .94rem; padding: 15px 14px; }
+    .overlay { padding-left: 12px; padding-right: 12px; }
+  }
+
+  /* ========== ЛАНДШАФТ НА ТЕЛЕФОНЕ ========== */
+  @media (max-width: 860px) and (orientation: landscape) {
+    .bg-video { height: 100vh; position: fixed; inset: 0; }
+    .big-title { position: fixed; top: 2vh; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 2.4rem; padding: 0; }
+    .overlay {
+      position: relative;
+      min-height: 100vh;
+      grid-template-columns: 1fr 1fr;
+      align-content: end;
+      padding: 20px 14px;
+      gap: 12px;
+    }
+    .wish { font-size: .82rem; padding: 12px; }
+    .wish.left  { order: 1; text-align: left !important; justify-self: start !important; }
+    .wish.right { order: 2; text-align: right !important; justify-self: end !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <h1 class="big-title">
+    Happy New Year!
+  </h1>
+
+  <video class="bg-video" autoplay loop muted playsinline preload="auto">
+    <source src="video.webm" type="video/webm">
+  </video>
+
+  <canvas id="snow"></canvas>
+
+  <main class="overlay">
+    <div class="wish left">
+      <p>Dear <span class="highlight">Amelia :3</span>!</p>
+      <p>You are such a lovely person, i cant even lie. You are one the best person i found this year</p>
+      <p>Im so glad we two are friend. You are kind and caring</p>
+    </div>
+
+    <div></div>
+
+    <div class="wish right">
+      <p>Thank you for being there for me every time</p>
+      <p>Wish you <span class="highlight">everything</span> best!</p>
+      <p>Love you ❤</p>
+    </div>
+  </main>
+
+<script>
+  const isMobile = window.matchMedia('(max-width: 860px)').matches;
+
+  /* ===== ЗВЁЗДЫ ===== */
+  const starsContainer = document.getElementById('stars');
+  const starCount = isMobile ? 35 : 70;
+  for (let i = 0; i < starCount; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2 + 1;
+    s.style.width = s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top  = Math.random() * (isMobile ? 55 : 70) + '%';
+    s.style.animationDelay = Math.random() * 3 + 's';
+    s.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    starsContainer.appendChild(s);
+  }
+
+  /* ===== СНЕГ ===== */
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  let W, H, flakes = [];
+  const flakeCount = isMobile ? 55 : 110;
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', () => setTimeout(resize, 200));
+
+  for (let i = 0; i < flakeCount; i++) {
+    flakes.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * (isMobile ? 2.2 : 2.6) + .8,
+      vy: Math.random() * 1.4 + .4,
+      vx: Math.random() * .8 - .4,
+      o: Math.random() * .6 + .35,
+      a: Math.random() * Math.PI * 2
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    flakes.forEach(f => {
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(255,255,255,${f.o})`;
+      ctx.shadowBlur = isMobile ? 4 : 6;
+      ctx.shadowColor = 'rgba(255,255,255,.7)';
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      f.y += f.vy;
+      f.a += .01;
+      f.x += Math.sin(f.a) * .5 + f.vx;
+
+      if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
+      if (f.x > W + 10) f.x = -10;
+      if (f.x < -10)    f.x = W + 10;
+    });
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  /* ===== Попытка автоплея на iOS (если вдруг не стартует) ===== */
+  const video = document.querySelector('.bg-video');
+  const tryPlay = () => {
+    const p = video.play();
+    if (p && p.catch) {
+      p.catch(() => {
+        // Если iOS заблокировал — запускаем по первому касанию
+        document.addEventListener('touchstart', () => video.play(), { once: true });
+        document.addEventListener('click', () => video.play(), { once: true });
+      });
+    }
+  };
+  tryPlay();
+</script>
+</body>
+</html>
